@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LARP materials site</title>
-<meta name="claude:search" content="Bright, minimal learning platform where viewers of two YouTube channels pick a lesson and download its free Claude skill. A white page with one featured lesson card: a bold poster-style thumbnail, a short description and a big green Download skill button, then setup steps and a short setup guide. Similar to a course catalog or creator resource hub.">
+<meta name="claude:search" content="Bright, minimal learning platform where viewers of two YouTube channels pick a lesson and download its free Claude skill. A white page with a row of three lesson cards: a bold poster-style thumbnail, a short description and a green Download skill button, a coming-soon card and an empty slot, then setup steps. Similar to a course catalog or creator resource hub.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -32,22 +32,22 @@ header nav a:hover{color:var(--ink)}
 <div class="wrap">
   <header>
     <a class="logo" href="#top">LARP<span>.</span></a>
-    <nav><a href="#lessons">Lesson</a><a href="#setup">Setup</a></nav>
+    <nav><a href="#lessons">Lessons</a><a href="#setup">Setup</a></nav>
   </header>
   <section class="intro" id="top">
-    <h1>Watch the lesson, download the skill</h1>
+    <h1>Pick a lesson, download the skill</h1>
     <p>Free Claude skills from our videos. Upload the skill to Claude, give it a topic, get the result.</p>
   </section>
 </div>
 
 <style>
-.grid{padding-bottom:48px}
-.card.big{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);border:1px solid var(--line)}
-.card.big .body{padding:clamp(20px,3vw,36px);justify-content:center}
-.card.big .body h2{font-size:clamp(24px,3vw,32px)}
-.card.big .body p{flex:0;font-size:17px}
-.card.big .thumb .t{font-size:clamp(40px,6vw,76px)}
-@media(max-width:760px){.card.big{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-bottom:48px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.soon .thumb{background:repeating-linear-gradient(135deg,#ececea 0 2px,#f7f7f5 2px 16px);display:grid;place-items:center}
+.soon .thumb span{font:400 clamp(34px,4vw,48px)/1 Anton,Impact,sans-serif;color:#b9b9b4;text-transform:uppercase;letter-spacing:2px}
+.slot{border:2px dashed var(--line);border-radius:16px;min-height:320px}
+@media(max-width:640px){.slot{display:none}}
 .card{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.06),0 6px 20px rgba(0,0,0,.06);display:flex;flex-direction:column}
 .thumb{position:relative;aspect-ratio:16/9;overflow:hidden}
 .thumb svg{position:absolute;inset:0;width:100%;height:100%}
@@ -66,7 +66,7 @@ header nav a:hover{color:var(--ink)}
 <main class="wrap">
   <div class="grid" id="lessons">
 
-    <article class="card big">
+    <article class="card">
       <div class="thumb">
         <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd43b"/><stop offset="1" stop-color="#ff8a1f"/></linearGradient></defs>
@@ -85,9 +85,20 @@ header nav a:hover{color:var(--ink)}
       <div class="body">
         <h2>3D Documentary</h2>
         <p>Give Claude a topic and it makes a whole YouTube documentary: script, narration, Blender scenes, maps and sound. New to Claude? <a href="#setup">Set it up first</a>.</p>
-        <a class="dl" href="downloads/documentary-skill.zip" download style="min-height:56px;font-size:18px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>Download skill</a>
+        <a class="dl" href="downloads/documentary-skill.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>Download skill</a>
       </div>
     </article>
+
+    <article class="card soon">
+      <div class="thumb"><span>Soon</span></div>
+      <div class="body">
+        <h2>Next lesson</h2>
+        <p>A new skill is on the way. Tell us in the comments under the video what to build next.</p>
+        <span class="dl off">Soon</span>
+      </div>
+    </article>
+
+    <div class="slot" aria-hidden="true"></div>
 
 
   </div>
