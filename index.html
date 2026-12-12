@@ -61,12 +61,19 @@ header nav a:hover{color:var(--ink)}
 .dl.alt{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
 .dl.off{background:var(--line);color:var(--mute);cursor:default}
 .dl svg{width:20px;height:20px}
+.card{position:relative;transition:transform .15s,box-shadow .15s}
+.card .cover{position:absolute;inset:0;z-index:1;border-radius:16px}
+.card .cover:focus-visible{outline:3px solid #ff4d2e;outline-offset:2px}
+.card:has(.cover):hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(0,0,0,.06),0 14px 34px rgba(0,0,0,.1)}
+.card .dl,.card .body a{position:relative;z-index:2}
+.more{font-weight:700;color:#ff4d2e;text-decoration:none}
 .badge{position:absolute;right:12px;bottom:12px;background:#fff;color:#141414;font:800 13px Inter,sans-serif;padding:5px 10px;border-radius:999px}
 </style>
 <main class="wrap">
   <div class="grid" id="lessons">
 
     <article class="card">
+      <a class="cover" href="documentary.html" aria-label="Open the 3D Documentary lesson"></a>
       <div class="thumb">
         <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd43b"/><stop offset="1" stop-color="#ff8a1f"/></linearGradient></defs>
@@ -84,7 +91,8 @@ header nav a:hover{color:var(--ink)}
       </div>
       <div class="body">
         <h2>3D Documentary</h2>
-        <p>Give Claude a topic and it makes a whole YouTube documentary: script, narration, Blender scenes, maps and sound. New to Claude? <a href="#setup">Set it up first</a>.</p>
+        <p>Give Claude a topic and it makes a whole YouTube documentary: script, narration, Blender scenes, maps and sound. </p>
+        <a class="more" href="documentary.html">See what the skill fixes →</a>
         <a class="dl" href="downloads/documentary-skill.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>Download skill</a>
       </div>
     </article>
