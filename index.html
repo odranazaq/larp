@@ -36,7 +36,7 @@ header nav a:hover{color:var(--ink)}
   </header>
   <section class="intro" id="top">
     <h1>Pick a lesson, download the skill</h1>
-    <p>Free Claude skills from our videos. Upload the skill to Claude, give it a topic, get the result.</p>
+    <p>Free Claude skills from our videos. Add the skill to Claude, give it a topic, get the result.</p>
   </section>
 </div>
 
@@ -50,7 +50,7 @@ header nav a:hover{color:var(--ink)}
 @media(max-width:640px){.slot{display:none}}
 .card{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.06),0 6px 20px rgba(0,0,0,.06);display:flex;flex-direction:column}
 .thumb{position:relative;aspect-ratio:16/9;overflow:hidden}
-.thumb svg{position:absolute;inset:0;width:100%;height:100%}
+.thumb svg,.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .thumb .t{position:absolute;left:0;right:0;top:8%;text-align:center;font:400 clamp(34px,5.6vw,54px)/.95 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:1px}
 .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
 .body h2{font:800 21px/1.2 Inter,sans-serif;margin:0}
@@ -75,18 +75,7 @@ header nav a:hover{color:var(--ink)}
     <article class="card">
       <a class="cover" href="documentary.html" aria-label="Open the 3D Documentary lesson"></a>
       <div class="thumb">
-        <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd43b"/><stop offset="1" stop-color="#ff8a1f"/></linearGradient></defs>
-          <rect width="640" height="360" fill="url(#g2)"/>
-          <rect x="30" y="120" width="180" height="230" fill="#111"/><rect x="230" y="105" width="180" height="245" fill="#0f1a3a"/><rect x="430" y="120" width="190" height="230" fill="#1a1a1a"/>
-          <g fill="#ff2a2a"><circle cx="120" cy="190" r="22"/><path d="M92 214 h56 l10 90 h-22 l-6 -50 l-6 50 h-22 l-6 -50 l-6 50 h-12z"/></g>
-          <g fill="#2f7bff"><circle cx="320" cy="178" r="22"/><path d="M292 202 h56 l10 98 h-22 l-6 -54 l-6 54 h-22 l-6 -54 l-6 54 h-12z"/></g>
-          <g fill="#e9e9e9"><circle cx="525" cy="190" r="22"/><path d="M497 214 h56 l10 90 h-22 l-6 -50 l-6 50 h-22 l-6 -50 l-6 50 h-12z"/></g>
-          <rect x="62" y="140" width="116" height="26" fill="#e3241b"/><text x="120" y="159" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="16" fill="#fff">THE ROCK</text>
-          <rect x="268" y="128" width="104" height="26" fill="#2f7bff"/><text x="320" y="147" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="16" fill="#fff">1962</text>
-          <rect x="470" y="140" width="110" height="26" fill="#fff"/><text x="525" y="159" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="16" fill="#111">ESCAPE</text>
-        </svg>
-        <div class="t" style="color:#fff;text-shadow:0 3px 0 #c43c00">3D Documentary</div>
+        <img src="img/documentary-cover.jpg" alt="Before and after: gray mannequins in a plain room, then a realistic lamp-lit barrack with a man at a table. Caption: Claude made this." width="1280" height="720">
         <span class="badge">Lesson 1</span>
       </div>
       <div class="body">
@@ -125,9 +114,9 @@ header nav a:hover{color:var(--ink)}
   <h2>Set up Claude from zero</h2>
   <div class="steps">
     <div><b>1</b><p>Install the Claude desktop app and sign in. Each lesson lists the plan it needs.</p></div>
-    <div><b>2</b><p>Download the lesson's skill .zip from this site. Don't unzip it.</p></div>
-    <div><b>3</b><p>In Claude, open Settings, find Skills and upload the .zip.</p></div>
-    <div><b>4</b><p>Start a new chat and type your topic. The skill does the rest.</p></div>
+    <div><b>2</b><p>Download the lesson's skill .zip from this site and double-click it: you get a folder, for example <b>documentary</b>.</p></div>
+    <div><b>3</b><p>In Finder press Cmd+Shift+G, type <b>~/.claude/skills</b> and drag the folder in. Windows: %USERPROFILE%\.claude\skills.</p></div>
+    <div><b>4</b><p>Open the Code tab in Claude, pick a folder for your work and say what you want to make.</p></div>
   </div>
 </div></section>
 
