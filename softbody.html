@@ -58,7 +58,7 @@ header a.back{margin-left:auto;text-decoration:none;font-weight:600;color:var(--
       <h1>"0% → 100% SOFT" shorts in Blender</h1>
       <p>The same scene, five rounds, one golden body that gets softer every time: rigid, it gets stuck; at 100% it squeezes through everything. Describe a scene and the skill builds it, finds the softness steps by simulation, renders in Cycles, adds sound from the physics and edits the vertical MP4.</p>
       <a class="dl" href="downloads/softbody-shorts-skill.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>Download skill</a>
-      <p class="need"><b>You need:</b> the Claude desktop app, a Mac with Apple Silicon and Blender 5.0 or newer (free). No keys, no accounts. The final render takes about 2–2.5 hours on an M4, so keep your Mac awake.</p>
+      <p class="need"><b>You need:</b> the Claude desktop app and Blender 5.0 or newer (free) on a Mac, Windows or Linux computer. No keys, no accounts. The skill finds your graphics card by itself (Apple, NVIDIA, AMD or Intel). The final render takes about 2–2.5 hours on an M4 Mac; without a supported graphics card it is several times slower. Keep the computer awake.</p>
     </div>
   </section>
 </div>
@@ -126,7 +126,7 @@ footer{color:var(--mute);font-size:14px;padding-block:24px 36px}
   <h2>Get started</h2>
   <ol>
     <li>Download the skill .zip above and double-click it: you get a <b>softbody-shorts</b> folder.</li>
-    <li>In Finder press Cmd+Shift+G, type <b>~/.claude/skills</b> and drag the folder in (Windows: %USERPROFILE%\.claude\skills). No such folder yet? Open ~/.claude and create a folder named skills.</li>
+    <li>Mac: in Finder press Cmd+Shift+G, type <b>~/.claude/skills</b> and drag the folder in. Windows: in File Explorer type <b>%USERPROFILE%\.claude\skills</b> in the address bar, press Enter and drag the folder in. No such folder yet? Open .claude and create a folder named skills.</li>
     <li>Install Blender 5.0 or newer from blender.org if you don't have it yet.</li>
     <li>Open the Code tab, pick a folder for your shorts and say "make a 0 to 100% soft short".</li>
   </ol>
@@ -141,7 +141,7 @@ const fixes=[
   ["The rigid ball went through the glass","Rigid Body pushed a small wedged body through the neck.","The 0% round is very stiff cloth with internal springs."],
   ["The tube was sealed at the exit","The tube's rings collapsed where it turns straight down.","Rings carried along a smooth helix, so the exit stays open."],
   ["Sound felt fake","Friction was synthesised.","Real CC0 recordings, timed and scaled by the simulation's speed and hits."],
-  ["Five black frames, no error","Blender on Mac sometimes renders a black frame without a warning.","A frame check finds dark frames and re-renders only those."]
+  ["Five black frames, no error","Blender sometimes renders a black frame on the graphics card without a warning.","A frame check finds dark frames and re-renders only those."]
 ];
 document.getElementById('cards').innerHTML=fixes.map(([t,c,f])=>`<div><h3>${t}</h3><p>Why: ${c}</p><p><b>Fixed:</b> ${f}</p></div>`).join('');
 }
