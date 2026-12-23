@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D Size Comparison lesson</title>
+<meta name="claude:search" content="Lesson page for a free Claude skill that makes long horizontal 3D size comparison videos in Blender, from a microbe to a blue whale or on any topic. Shows a finished clip, the master prompt to paste, just asking Claude vs. the skill, the problems the skill already solves, setup steps and model credits.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#141414;--mute:#555;--soft:#f4f4f1;--line:#e6e6e1;--go:#1fa855;--go2:#178a45;--red:#ff4d2e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+h1,h2,h3{margin:0;line-height:1.15}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:4px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:18px}
+.logo{font:400 30px/1 Anton,Impact,sans-serif;text-decoration:none;letter-spacing:.5px}
+.logo span{color:var(--red)}
+header a.back{margin-left:auto;text-decoration:none;font-weight:600;color:var(--mute)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;padding:8px 0 40px}
+.thumb{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden}
+.thumb svg,.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.thumb .t{position:absolute;left:0;right:0;top:8%;text-align:center;font:400 clamp(40px,6vw,72px)/.95 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:1px;color:#fff;text-shadow:0 3px 0 #c43c00}
+.hero h1{font:800 clamp(30px,4vw,44px)/1.1 Inter,sans-serif;letter-spacing:-.5px}
+.hero p{color:var(--mute);font-size:17px;margin:12px 0 20px}
+.dl{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:999px;background:var(--go);color:#fff;font-weight:800;font-size:17px;text-decoration:none}
+.dl:hover{background:var(--go2)}
+.dl:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.dl svg{width:20px;height:20px}
+.need{margin-top:18px;font-size:15px;color:var(--mute)}
+.need b{color:var(--ink)}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+</style>
+<style>
+.vid{justify-self:center;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#111}
+.vid video{display:block;width:100%;height:100%;object-fit:cover}
+</style>
+<div class="wrap">
+  <header>
+    <a class="logo" href="index.html">LARP<span>.</span></a>
+    <a class="back" href="index.html#lessons">← All lessons</a>
+  </header>
+  <section class="hero">
+    <div class="vid">
+      <video src="media/size-comparison-clip.mp4" poster="img/size-comparison-poster.jpg" controls playsinline preload="none" aria-label="A 40-second clip made with the skill: the camera moves along a row of sea creatures under water, from a tiny plankton cell to a seahorse, each with its name and size"></video>
+    </div>
+    <div>
+      <h1>3D size comparison videos in Blender</h1>
+      <p>Everything stands in one row, from the smallest to the biggest, and the camera travels along it: a microbe of 0.7 µm, krill, a clownfish, sharks, and a 30-metre blue whale next to a diver. Name a topic or give a list of names and sizes. The skill checks the real sizes with sources, finds or builds every 3D model, renders a 3–4 minute 1920×1080 video with music and sound, and writes the credits.</p>
+      <a class="dl" href="downloads/size-comparison-skill.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>Download skill</a>
+      <p class="need"><b>You need:</b> the Claude desktop app, Python 3.9+ and Blender 5.0 or newer (free), about 20 GB of free space. A free Sketchfab account is optional: without it Claude builds the models in code. Made for Mac and Windows; tested on a Mac. The final render takes about 4 hours on an M4 Mac for 30 objects, and you can stop and resume it.</p>
+    </div>
+  </section>
+</div>
+
+<style>
+.mp .wrap{padding-block:44px}
+.mp h2{font:800 clamp(26px,3.4vw,34px)/1.15 Inter,sans-serif}
+.mp .box{position:relative;background:#141414;color:#f4f4f1;border-radius:14px;padding:20px 20px 20px;margin-top:18px}
+.mp pre{margin:0;white-space:pre-wrap;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;max-height:340px;overflow:auto;padding-right:6px}
+.mp button{margin-top:14px;min-height:44px;padding:0 20px;border:0;border-radius:999px;background:var(--go);color:#fff;font:800 15px Inter,sans-serif;cursor:pointer}
+.mp button:hover{background:var(--go2)}
+.mp button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+</style>
+<section class="mp" id="prompt"><div class="wrap">
+  <h2>The master prompt</h2>
+  <p class="lead">Open the Code tab in Claude, pick a folder for your video and paste this. Claude installs the skill from this page, checks your computer, offers six topics and stops for your OK at every big step.</p>
+  <div class="box"><pre id="mptext">Make me a long 3D size comparison video (1920x1080, 3-4 minutes, 25-30 objects, music and sound) with the free size-comparison skill. Guide me one step at a time and wait for me where it says so.
+
+1. Install the skill yourself: download https://odranazaq.github.io/larp/downloads/size-comparison-skill.zip (use curl or Python, whatever works on my computer), unpack it and put the size-comparison folder into my skills folder: ~/.claude/skills on Mac and Linux, %USERPROFILE%\.claude\skills on Windows. Create the folder if it is missing. Check that size-comparison/SKILL.md is there, then read it and follow it from now on.
+2. Find out whether I am on Mac or Windows and check Python and Blender 5.0+ yourself. If something is missing, tell me exactly what to install and where to click, wait for me to type done, then check again and render the test picture.
+3. Offer me 6 video topics with one line each (what we start with, what the giant finale is), mark the easiest one, and let me name my own topic or give you a list of names and sizes.
+
+After I choose, do the work yourself: find real sizes with sources, show me the table and wait for my OK, pick a model for every object; then, in ONE place, ask me about Sketchfab: explain that a free account lets you download ready 3D models and that without it you build them in code; if I want it, tell me exactly where to get the API token (sketchfab.com, log in, my picture top right, Settings, Password &amp; API) and give me the one command to run in my own terminal, where I paste the token hidden. Never ask me to paste the token into this chat. Build the rest in code, check every model, show me 3 finished-quality frames and wait for my OK, make a quick draft of the whole video with sound and wait for my OK. Tell me honestly how long the final render will take on my computer, then render it, check it and give me the finished MP4 with a title, a description and the credits.</pre><button type="button" id="copy">Copy prompt</button></div>
+</div></section>
+
+<style>
+.cmp{background:var(--soft)}
+.cmp .wrap{padding-block:44px}
+.cmp h2,.fix h2,.steps h2{font:800 clamp(26px,3.4vw,34px)/1.15 Inter,sans-serif}
+.lead{color:var(--mute);margin:8px 0 22px;max-width:70ch}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden}
+th,td{text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--mute);font-weight:700;background:#fafaf8}
+th.us{color:var(--go2)}
+td:first-child{font-weight:700;width:18%}
+td.no{color:#7a7a76}
+td.yes{color:var(--ink)}
+td.yes::after{content:"";display:none}
+tr:last-child td{border-bottom:0}
+</style>
+<section class="cmp" id="compare"><div class="wrap">
+  <h2>"Make me a size comparison video" vs. the skill</h2>
+  <p class="lead">Both start in the same Claude chat. The difference is everything we already went through while making our test video, built into the skill.</p>
+  <div class="scroll">
+  <table class="stack">
+    <thead><tr><th>Step</th><th>Just asking Claude</th><th class="us">With the skill</th></tr></thead>
+    <tbody>
+      <tr><td>Setup</td><td class="no">You install ffmpeg, Python packages and video tools before anything works.</td><td class="yes">Only Python and Blender. Claude checks both and tells you exactly what is missing.</td></tr>
+      <tr><td>Sizes</td><td class="no">Numbers from memory. Some are made up, others mix up length with tentacles.</td><td class="yes">Real sizes with sources, one rule for the whole video, disputed ones marked with "~". You approve the table first.</td></tr>
+      <tr><td>Scale</td><td class="no">Everything built in real metres: the microbe disappears and the camera breaks.</td><td class="yes">A camera that scales the world every frame, so it flies from 0.7 µm to 30 m in one smooth shot.</td></tr>
+      <tr><td>Models</td><td class="no">Downloads that don't match the name, or grey blobs.</td><td class="yes">11 sea models with credits inside, thumbnails checked before download, and models built in code when nothing fits.</td></tr>
+      <tr><td>Labels</td><td class="no">Names overlap each other and get cut at the frame edge.</td><td class="yes">Automatic layout check: no overlaps, no cut labels.</td></tr>
+      <tr><td>Render</td><td class="no">Hours of rendering before you see a mistake.</td><td class="yes">3 finished-quality frames and a full draft with sound first, then the final render, which can stop and resume.</td></tr>
+      <tr><td>Credits</td><td class="no">You forget who made the models.</td><td class="yes">A description with sources and model credits written for you.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div></section>
+
+<style>
+.fix .wrap{padding-block:44px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.cards{grid-template-columns:1fr}}
+.cards div{border:1px solid var(--line);border-radius:14px;padding:18px}
+.cards h3{font-size:18px}
+.cards p{margin:8px 0 0;color:var(--mute)}
+.cards p b{color:var(--go2)}
+.shots{margin-top:18px;color:var(--mute);font-size:14px}
+</style>
+<section class="fix" id="problems"><div class="wrap">
+  <h2>Problems we hit, so you don't</h2>
+  <p class="lead">From our problem log while making the test video. Each fix is already in the skill.</p>
+  <div class="cards" id="cards"></div>
+</div></section>
+
+<style>
+.steps{background:var(--soft)}
+.steps .wrap{padding-block:40px}
+.steps ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin:20px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{background:#fff;border-radius:14px;padding:18px;counter-increment:s}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;margin-bottom:10px}
+footer{color:var(--mute);font-size:14px;padding-block:24px 36px}
+</style>
+<section class="steps" id="setup"><div class="wrap">
+  <h2>Get started</h2>
+  <ol>
+    <li>Install Blender 5.0 or newer from blender.org if you don't have it yet.</li>
+    <li>Open the Code tab in Claude and pick a folder for your video.</li>
+    <li>Paste the master prompt above. Claude downloads the skill and puts it in your skills folder by itself.</li>
+    <li>Pick a topic and answer when Claude stops for your OK.</li>
+  </ol>
+  <p class="lead" style="margin-top:18px">Prefer to install by hand? Download the .zip, double-click it and drag the <b>size-comparison</b> folder into <b>~/.claude/skills</b> (Mac: Finder, Cmd+Shift+G) or <b>%USERPROFILE%\.claude\skills</b> (Windows: File Explorer address bar).</p>
+</div></section>
+<style>.credits .wrap{padding-block:32px}.credits h2{font:800 22px/1.2 Inter,sans-serif}.credits ul{columns:2 260px;margin:12px 0 0;padding-left:18px;color:var(--mute)}</style>
+<section class="credits" id="credits"><div class="wrap">
+  <h2>3D models in the skill</h2>
+  <p class="lead">From Sketchfab, licence <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. Scaled, turned, recoloured, animated; the krill texture is re-saved as JPEG. Credit the authors in your video description: the skill writes it for you.</p>
+  <ul>
+    <li>Copepod by <a href="https://sketchfab.com/3d-models/55a2bb1834dd4c6ea16125520b2a8d16" rel="noopener">ucdavisterc</a></li>
+    <li>Antarctic krill by <a href="https://sketchfab.com/3d-models/f8a4d1ba05bc46ccaf32ed6cd7e40ce9" rel="noopener">yannoch</a></li>
+    <li>Clownfish by <a href="https://sketchfab.com/3d-models/47ba2679d91a4f14b3fc0bf8e3805af5" rel="noopener">zixisun51</a></li>
+    <li>Big-belly seahorse by <a href="https://sketchfab.com/3d-models/2651aa6a55944f34abdd12f29dcf99a2" rel="noopener">rigsters</a></li>
+    <li>Green sea turtle by <a href="https://sketchfab.com/3d-models/c92be549c8194136914883309a13a6b5" rel="noopener">C.J..Goldman</a></li>
+    <li>Bottlenose dolphin by <a href="https://sketchfab.com/3d-models/4bb04fa58d6846938e07bb38507e3f3a" rel="noopener">popcornbag</a></li>
+    <li>Great white shark by <a href="https://sketchfab.com/3d-models/297ed35c6a5f43749b0ae189d991a3f1" rel="noopener">LasquetiSpice</a></li>
+    <li>Giant manta ray by <a href="https://sketchfab.com/3d-models/cee021520e274e2f90f0de23728b698b" rel="noopener">faerbogdan99</a></li>
+    <li>Orca by <a href="https://sketchfab.com/3d-models/63b680d7e58f463a9868ed7bf163094a" rel="noopener">dashdu</a></li>
+    <li>Whale shark by <a href="https://sketchfab.com/3d-models/35d0f463d5374a5a9609768699aba082" rel="noopener">jovantinosukabumi</a></li>
+    <li>Megalodon (EXTINCT) by <a href="https://sketchfab.com/3d-models/86c24ed3771a4a78be3dd8ce99b6a899" rel="noopener">SealifeFan3</a></li>
+  </ul>
+</div></section>
+<footer class="wrap"><a href="index.html#lessons">← All lessons</a> · LARP · Claude lessons on YouTube</footer>
+
+<script>
+{
+const fixes=[
+ [
+  "Fifty-seven million times bigger",
+  "From a 0.7 µm microbe to a 40 m siphonophore. In real metres Blender loses precision and the camera breaks.",
+  "Each frame the world is divided by the camera's scale, so the whole row is one smooth flight."
+ ],
+ [
+  "Model names lie",
+  "A model called \"Orca\" was a cartoon character, \"Fin whale\" was a skeleton, a turtle came in a cage.",
+  "Claude looks at the thumbnails before downloading anything."
+ ],
+ [
+  "Sizes came out wrong",
+  "An invisible helper sphere and uncounted tentacles were measured as part of the animal.",
+  "Models are measured by their visible body, so every one stands under its own label."
+ ],
+ [
+  "See-through animals were blurry",
+  "Depth of field turned transparent plankton into a smudge.",
+  "The focus effect is off; small transparent creatures stay sharp."
+ ],
+ [
+  "The whale wouldn't download",
+  "Sketchfab's download limit stopped the biggest model.",
+  "Claude builds the model in code. A Sketchfab token is optional."
+ ],
+ [
+  "Sources disagree",
+  "Blue whale: 29.5, 29.9 or 33 m. Megalodon: 15 to 24 m.",
+  "One rule for the whole video, a source for every number, disputed sizes marked \"~\"."
+ ]
+];
+document.getElementById('cards').innerHTML=fixes.map(([t,c,f])=>`<div><h3>${t}</h3><p>Why: ${c}</p><p><b>Fixed:</b> ${f}</p></div>`).join('');
+const b=document.getElementById('copy');
+b.addEventListener('click',async()=>{const t=document.getElementById('mptext').textContent;try{await navigator.clipboard.writeText(t)}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('mptext'));const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges()}b.textContent='Copied ✓';setTimeout(()=>b.textContent='Copy prompt',1800)});
+}
+</script>
+</body>
+</html>
